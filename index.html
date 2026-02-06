@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>For Anu</title>
+    <style>
+      :root {
+        --bg-deep: #3b0010;
+        --bg-rich: #6b001a;
+        --bg-warm: #9b0f2f;
+        --cream: #fff1f3;
+        --accent: #ff416c;
+        --accent-soft: #ff92a5;
+        --gold: #ffd7a1;
+        --shadow: rgba(0, 0, 0, 0.35);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--cream);
+        font-family: "Bodoni 72", "Didot", "Baskerville", serif;
+        background: radial-gradient(circle at 20% 20%, #7c0b2a 0%, var(--bg-deep) 45%),
+          radial-gradient(circle at 80% 10%, #b0123a 0%, transparent 45%),
+          linear-gradient(130deg, var(--bg-deep), var(--bg-rich));
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+        background-size: 32px 32px;
+        opacity: 0.15;
+        pointer-events: none;
+      }
+
+      main {
+        position: relative;
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 88px 24px 120px;
+        text-align: center;
+      }
+
+      .glow {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 15%, rgba(255, 130, 160, 0.25), transparent 55%);
+        filter: blur(40px);
+        z-index: 0;
+      }
+
+      .hero {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 36px;
+        justify-items: center;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.2rem, 4vw, 3.6rem);
+        letter-spacing: 0.02em;
+      }
+
+      .subtitle {
+        margin: 0;
+        max-width: 640px;
+        font-size: clamp(1.1rem, 2vw, 1.4rem);
+        font-family: "Futura", "Avenir", "Gill Sans", sans-serif;
+        color: rgba(255, 241, 243, 0.85);
+      }
+
+      .photo-stack {
+        position: relative;
+        width: min(460px, 90vw);
+        aspect-ratio: 3 / 4;
+        border-radius: 28px;
+        box-shadow: 0 22px 45px var(--shadow);
+        border: 6px solid rgba(255, 255, 255, 0.85);
+        overflow: hidden;
+        background: #300010;
+      }
+
+      .photo-stack img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .question {
+        display: grid;
+        gap: 18px;
+      }
+
+      .button-row {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 12px;
+        min-height: 64px;
+      }
+
+      button {
+        border: none;
+        border-radius: 999px;
+        padding: 14px 28px;
+        font-size: 1rem;
+        font-family: "Futura", "Avenir", "Gill Sans", sans-serif;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      }
+
+      #yesBtn {
+        background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+        color: #2b0010;
+        box-shadow: 0 12px 30px rgba(255, 65, 108, 0.35);
+      }
+
+      #yesBtn:hover {
+        transform: translateY(-2px) scale(1.02);
+      }
+
+      #noBtn {
+        background: transparent;
+        border: 2px solid rgba(255, 255, 255, 0.65);
+        color: var(--cream);
+        position: relative;
+      }
+
+      .note {
+        margin: 0;
+        font-size: 0.95rem;
+        color: rgba(255, 241, 243, 0.75);
+        font-family: "Futura", "Avenir", "Gill Sans", sans-serif;
+      }
+
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 0, 6, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+        z-index: 10;
+      }
+
+      .overlay.show {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .overlay-card {
+        background: #fff4f6;
+        color: #450015;
+        padding: 36px 32px;
+        border-radius: 24px;
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+        text-align: center;
+        width: min(420px, 90vw);
+      }
+
+      .overlay-card h2 {
+        margin-top: 0;
+        font-size: 1.8rem;
+      }
+
+      .overlay-card p {
+        margin: 12px 0 24px;
+        font-family: "Futura", "Avenir", "Gill Sans", sans-serif;
+      }
+
+      .overlay-card button {
+        background: #450015;
+        color: #fff4f6;
+      }
+
+      #confetti {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9;
+        overflow: hidden;
+      }
+
+      .heart {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        background: var(--accent);
+        transform: rotate(45deg);
+        animation: fall 3.6s linear forwards;
+        opacity: 0.85;
+      }
+
+      .heart::before,
+      .heart::after {
+        content: "";
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        background: inherit;
+        border-radius: 50%;
+      }
+
+      .heart::before {
+        top: -9px;
+        left: 0;
+      }
+
+      .heart::after {
+        left: -9px;
+        top: 0;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(-10vh) rotate(45deg) scale(0.9);
+        }
+        100% {
+          transform: translateY(110vh) rotate(45deg) scale(1.1);
+        }
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      .photo-stack {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @media (max-width: 640px) {
+        main {
+          padding-top: 64px;
+        }
+
+        button {
+          width: 140px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow" aria-hidden="true"></div>
+    <div id="confetti" aria-hidden="true"></div>
+
+    <main>
+      <section class="hero">
+        <div class="photo-stack" aria-label="Photo of us">
+          <img src="assets/anu-1.jpeg" alt="Anu and me" data-photo="primary" />
+        </div>
+
+        <div class="question">
+          <h1>Will you be my Valentine, Anu?</h1>
+          <p class="subtitle">You make every day feel like my favorite love story.</p>
+          <div class="button-row">
+            <button id="yesBtn" type="button">Yes</button>
+            <button id="noBtn" type="button">No</button>
+          </div>
+          <p class="note">(P.S. The “No” button is a little shy.)</p>
+        </div>
+      </section>
+    </main>
+
+    <div id="overlay" class="overlay" aria-hidden="true">
+      <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+        <h2 id="overlayTitle">Yay! You made me the happiest.</h2>
+        <p>Happy Valentine's Day, Anu. I love you.</p>
+        <button id="closeOverlay" type="button">Close</button>
+      </div>
+    </div>
+
+    <script>
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const overlay = document.getElementById("overlay");
+      const closeOverlay = document.getElementById("closeOverlay");
+      const confetti = document.getElementById("confetti");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const photos = document.querySelectorAll("img[data-photo]");
+      photos.forEach((img) => {
+        img.addEventListener("error", () => {
+          img.classList.add("hidden");
+        });
+      });
+
+      const moveNoButton = () => {
+        if (reducedMotion) return;
+        const maxX = 140;
+        const maxY = 70;
+        const x = (Math.random() * 2 - 1) * maxX;
+        const y = (Math.random() * 2 - 1) * maxY;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      };
+
+      noBtn.addEventListener("mouseenter", moveNoButton);
+      noBtn.addEventListener("click", () => {
+        moveNoButton();
+      });
+
+      const burstHearts = () => {
+        if (reducedMotion) return;
+        const heartCount = 28;
+        for (let i = 0; i < heartCount; i += 1) {
+          const heart = document.createElement("div");
+          heart.className = "heart";
+          const left = Math.random() * 100;
+          const size = 12 + Math.random() * 14;
+          const duration = 2.8 + Math.random() * 1.4;
+          const delay = Math.random() * 0.4;
+
+          heart.style.left = `${left}vw`;
+          heart.style.width = `${size}px`;
+          heart.style.height = `${size}px`;
+          heart.style.animationDuration = `${duration}s`;
+          heart.style.animationDelay = `${delay}s`;
+          heart.style.opacity = `${0.6 + Math.random() * 0.4}`;
+
+          confetti.appendChild(heart);
+
+          setTimeout(() => {
+            heart.remove();
+          }, (duration + delay) * 1000);
+        }
+      };
+
+      const openOverlay = () => {
+        overlay.classList.add("show");
+        overlay.setAttribute("aria-hidden", "false");
+        burstHearts();
+      };
+
+      const closeModal = () => {
+        overlay.classList.remove("show");
+        overlay.setAttribute("aria-hidden", "true");
+      };
+
+      yesBtn.addEventListener("click", openOverlay);
+      closeOverlay.addEventListener("click", closeModal);
+      overlay.addEventListener("click", (event) => {
+        if (event.target === overlay) {
+          closeModal();
+        }
+      });
+    </script>
+  </body>
+</html>
